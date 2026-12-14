@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -10,6 +9,7 @@ html {
 body {
     margin: 0;
     font-family: "Montserrat", sans-serif;
+    line-height: 1.3;
     color: black;
 }
 
@@ -144,6 +144,103 @@ body {
     line-height: 130%;
 }
 
+/* Частые вопросы */
+
+.faq {
+    padding-top: 0;
+    padding-bottom: 115px;
+}
+
+.faq-header {
+    margin: 0;
+    margin-bottom: 70px;
+    font-weight: 700;
+    font-size: 46px;
+    line-height: 130%;
+    text-align: center;
+    color: black;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.faq-item {
+    margin-bottom: 20px;
+    background-color: white;
+    box-shadow: 0px 10px 40px rgba(126, 155, 189, 0.35);
+}
+
+.faq-item:last-child {
+    margin-bottom: 0;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 30px;
+
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 130%;
+    color: black;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s ease-in;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question::after {
+    content: "";
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    margin-right: 4px;
+    border-right: 3px solid #42423d;
+    border-bottom: 3px solid #42423d;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease-in;
+}
+
+.faq-question:hover {
+    color: rgb(39 91 236);
+}
+
+.faq-question:focus-visible {
+    outline: 3px solid #565d66;
+    outline-offset: -3px;
+}
+
+.faq-item[open] .faq-question::after {
+    transform: rotate(-135deg);
+}
+
+.faq-answer {
+    padding: 0 30px 26px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #42423d;
+}
+
+.faq-answer p {
+    margin: 0;
+}
+
+.faq-answer a {
+    color: #42423d;
+}
+
+.faq-answer a:hover {
+    color: rgb(39 91 236);
+}
+
 /* footer */
 
 .footer {
@@ -253,7 +350,7 @@ body {
 
 .project-description {
     margin: 0 auto 60px;
-    min-width: 730px;
+    max-width: 730px;
 }
 
 .project-description p {
@@ -289,4 +386,407 @@ body {
 .project-btn-back:hover {
     background-color: #42423d;
     color: white;
+}
+
+/* Что внутри */
+
+.project-block {
+    margin-bottom: 80px;
+}
+
+.project-block-title {
+    margin: 0;
+    margin-bottom: 40px;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.3;
+    color: black;
+}
+
+.contents {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: left;
+}
+
+.contents-item {
+    padding: 30px;
+    background-color: white;
+    border-left: 6px solid #dcd8d4;
+    box-shadow: 0px 10px 40px rgba(126, 155, 189, 0.35);
+}
+
+.contents-item h3 {
+    margin: 0;
+    margin-bottom: 13px;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 130%;
+}
+
+.contents-item p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #42423d;
+}
+
+/* ===== Адаптивность ===== */
+
+/* Планшеты */
+
+@media (max-width: 765px) {
+
+    .header {
+        background-position: center top;   /* или center 30% */
+        min-height: 100svh;
+    }
+
+    .header-title {
+        margin-top: -10%;
+        margin-bottom: 20px;
+        font-size: 40px;
+    }
+
+    .header-subtitle {
+        font-size: 14px;
+    }
+
+    .portfolio {
+        padding-top: 60px;
+        padding-bottom: 80px;
+    }
+
+    .portfolio-header,
+    .faq-header,
+    .project-header {
+        font-size: 36px;
+    }
+
+    .portfolio-header,
+    .faq-header {
+        margin-bottom: 45px;
+    }
+
+    .card-title {
+        font-size: 22px;
+    }
+
+    .faq {
+        padding-bottom: 80px;
+    }
+
+    .faq-question {
+        padding: 20px 24px;
+        font-size: 18px;
+    }
+
+    .faq-answer {
+        padding: 0 24px 22px;
+    }
+
+    .footer {
+        padding-bottom: 80px;
+    }
+
+    .footer-row {
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .footer-copyright {
+        flex: 1 1 50%;
+        max-width: 50%;
+    }
+
+    .footer-icons {
+        flex: 1 1 50%;
+        max-width: 50%;
+        text-align: right;
+    }
+
+    .footer-icons p {
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+    .footer-icons-row {
+        justify-content: flex-end;
+    }
+
+    .footer-icons-row > * + * {
+        margin-left: 20px;
+    }
+
+    .footer-icons-row img {
+        display: block;
+        width: 36px;
+        height: 36px;
+    }
+
+    .footer-contacts {
+        display: none;
+    }
+
+    .header-arrow {
+        width: 44px;
+        height: 44px;
+    }
+
+    .project-img img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .project-description p {
+        font-size: 15px;
+    }
+
+    .project-description-link {
+        display: inline-block;
+        padding: 8px 0;
+        font-size: 15px;
+    }
+
+    .project {
+        padding: 60px 0 80px 0;
+    }
+
+    .project-header {
+        margin-bottom: 30px;
+    }
+
+    .project-img {
+        margin-bottom: 40px;
+    }
+
+    .project-description {
+        margin-bottom: 40px;
+    }
+
+    .project-block {
+        margin-bottom: 60px;
+    }
+
+    .project-block-title {
+        margin-bottom: 30px;
+        font-size: 28px;
+    }
+
+    .contents {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* Телефоны */
+
+@media (max-width: 400px) {
+
+    .header {
+        background-position: center top;
+        padding: 30px 16px;
+    }
+
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .header-title {
+        margin-top: -5%;
+        font-size: 28px;
+    }
+
+    .header-subtitle {
+        font-size: 12px;
+        letter-spacing: 0.15em;
+    }
+
+    .header-arrow {
+        bottom: 20px;
+    }
+
+    .portfolio {
+        padding-top: 45px;
+        padding-bottom: 60px;
+    }
+
+    .portfolio-header,
+    .faq-header,
+    .project-header {
+        font-size: 28px;
+    }
+
+    .portfolio-header,
+    .faq-header {
+        margin-bottom: 35px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: none;
+    }
+
+    .card:nth-last-child(2) {
+        margin-bottom: 30px;
+    }
+
+    .card-link {
+        padding: 16px;
+    }
+
+    .card-title {
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+
+    .faq {
+        padding-bottom: 60px;
+    }
+
+    .faq-item {
+        margin-bottom: 15px;
+    }
+
+    .faq-question {
+        padding: 16px 18px;
+        font-size: 16px;
+    }
+
+    .faq-answer {
+        padding: 0 18px 18px;
+        font-size: 15px;
+    }
+
+    .footer {
+        padding-top: 35px;
+        padding-bottom: 50px;
+    }
+
+    .footer-row {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        text-align: center; 
+    }
+
+    .footer-copyright,
+    .footer-icons {
+        flex-basis: auto;
+        max-width: none;
+        width: 100%;
+        text-align: center;
+    }
+
+    .footer-copyright {
+        margin-bottom: 0;
+    }
+
+    .footer-copyright p {
+        margin-bottom: 0;
+        font-size: 14px;
+    }
+
+    /* .footer-icons {
+        text-align: left;
+    } */
+
+    .footer-icons p {
+        display: none;
+    }
+
+    .footer-icons-row {
+        justify-content: center;
+    }
+
+    .footer-icons-row > * + * {
+        margin-left: 18px;
+    }
+
+    .footer-icons-row img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .footer-contacts {
+        text-align: center;
+    }
+
+    .footer-copyright-name {
+        margin-bottom: 10px;
+        font-size: 24px;
+    }
+
+    .header-arrow {
+        width: 36px;
+        height: 36px;
+    }
+
+    .project-description p {
+        font-size: 14px;
+    }
+
+    .project-description-link {
+        padding: 10px 0;
+        font-size: 14px;
+    }
+
+    .project {
+        padding: 40px 0 50px 0;
+    }
+
+    .project-header {
+        margin-bottom: 25px;
+    }
+
+    .project-img {
+        margin-bottom: 30px;
+    }
+
+    .project-description {
+        margin-bottom: 35px;
+    }
+
+    .project-block {
+        margin-bottom: 45px;
+    }
+
+    .project-block-title {
+        margin-bottom: 25px;
+        font-size: 24px;
+    }
+
+    .contents {
+        gap: 15px;
+    }
+
+    .contents-item {
+        padding: 20px 18px;
+    }
+
+    .contents-item h3 {
+        font-size: 20px;
+    }
+
+    .project-btn-back {
+        display: block;
+        height: auto;
+        padding: 15px 20px;
+        line-height: 1.3;
+        text-align: center;
+    }
+}
+
+/* Экраны без мыши: карточки не «подпрыгивают» */
+
+@media (hover: none) {
+
+    .card:hover {
+        transform: none;
+    }
 }
